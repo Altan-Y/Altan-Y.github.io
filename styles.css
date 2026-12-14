@@ -1204,3 +1204,12 @@ button {
     transform: none;
   }
 }
+
+/* SAP ITAM portfolio project */
+.project-visual-demo::after { content: "Open live demo ↗"; }
+.project-visual-demo img { aspect-ratio: 3 / 2; object-fit: contain; }
+.itam-architecture-link { margin-inline-start: 18px; }
+.project-body > .project-demo-note { font-size: 13px; line-height: 1.55; margin-bottom: 0; }
+@media (max-width: 420px) {
+  .itam-architecture-link { margin-inline-start: 0; margin-top: 12px; display: flex; width: fit-content; }
+}
