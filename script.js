@@ -8,6 +8,16 @@
   const sections = [...document.querySelectorAll('main section[id]')];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const itamGallery = {
+    hero: 'assets/itam/overview.jpg',
+    heroAlt: 'SAP ITAM Workspace fleet dashboard with synthetic data',
+    screenshots: [
+      ['assets/itam/overview.jpg', 'ITAM fleet overview'],
+      ['assets/itam/assets.jpg', 'ITAM asset inventory'],
+      ['assets/itam/compliance.jpg', 'ITAM compliance control coverage'],
+    ],
+  };
+
   const projectGalleries = [
     {
       hero: 'https://raw.githubusercontent.com/Altan-Y/access-governance-dashboard/main/screenshots/accesshub-gallery.webp',
@@ -48,16 +58,18 @@
   `;
   document.head.appendChild(galleryStyle);
 
-  [...document.querySelectorAll('.project-card')].forEach((card, index) => {
+  [...document.querySelectorAll('.project-card')].forEach((card) => {
     const visual = card.querySelector('.project-visual');
     const image = visual?.querySelector('img');
-    const data = projectGalleries[index];
+    const isItam = card.dataset.gallery === "itam";
+    const index = Number(card.dataset.gallery);
+    const data = isItam ? itamGallery : projectGalleries[index];
     if (!visual || !image || !data) return;
 
     image.src = data.hero;
     image.alt = data.heroAlt;
-    image.style.aspectRatio = index < 2 ? '4 / 3' : '16 / 9';
-    image.style.objectFit = index < 2 ? 'contain' : 'cover';
+    image.style.aspectRatio = isItam ? '3 / 2' : index < 2 ? '4 / 3' : '16 / 9';
+    image.style.objectFit = isItam || index < 2 ? 'contain' : 'cover';
     image.style.objectPosition = 'top center';
     image.style.background = '#07182b';
     visual.style.background = '#07182b';

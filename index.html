@@ -70,9 +70,10 @@
             <div><span>01</span><p>Access governance and identity-related workflows</p></div>
             <div><span>02</span><p>Employee onboarding and digital workplace experiences</p></div>
             <div><span>03</span><p>Service-desk integrations and operational tooling</p></div>
+            <div><span>04</span><p>SAP application development and business process modeling</p></div>
           </div>
           <div class="hero-panel-footer">
-            <span>PHP</span><span>JavaScript</span><span>SQL</span><span>Docker</span>
+            <span>PHP</span><span>JavaScript</span><span>SQL</span><span>Docker</span><span>ABAP Cloud</span><span>SAP RAP</span>
           </div>
         </aside>
       </div>
@@ -169,12 +170,12 @@
           <article class="skill-card reveal">
             <span class="skill-index">02</span>
             <h3>Data &amp; Backend</h3>
-            <p>SQL · PDO · SQLite · MySQL-compatible databases</p>
+            <p>SQL · PDO · SQLite · MySQL-compatible databases · ABAP Cloud · CDS · SAP RAP · OData V4</p>
           </article>
           <article class="skill-card reveal">
             <span class="skill-index">03</span>
             <h3>Platforms</h3>
-            <p>WordPress · Freshworks · SharePoint · Microsoft 365</p>
+            <p>WordPress · Freshworks · SharePoint · Microsoft 365 · SAPUI5 · Fiori elements</p>
           </article>
           <article class="skill-card reveal">
             <span class="skill-index">04</span>
@@ -192,16 +193,31 @@
             <p class="section-number">05 / Selected work</p>
             <h2 id="projects-title">Projects built around real business problems.</h2>
           </div>
-          <p class="heading-note">Project visuals are loaded directly from the corresponding public repositories.</p>
+          <p class="heading-note">Personal projects, technical documentation and interactive demos using fictional data.</p>
         </div>
 
         <div class="projects-list">
-          <article class="project-card reveal">
+          <article class="project-card reveal" id="project-itam" data-gallery="itam">
+            <a class="project-visual project-visual-screenshot project-visual-demo" href="https://altan-y.github.io/sap-itam-demo/" target="_blank" rel="noopener noreferrer" aria-label="Open SAP ITAM Workspace live demo">
+              <img src="assets/itam/overview.jpg" alt="SAP ITAM Workspace fleet dashboard with compliance chart, attention list and scheduled checks" loading="lazy" width="1440" height="960">
+            </a>
+            <div class="project-body">
+              <div class="project-meta"><span>01</span><span>SAP · IT Asset Management</span></div>
+              <h3>SAP ITAM Workspace</h3>
+              <p>A personal SAP learning project covering the device lifecycle, from inventory and employee assignments to returns, retirement and compliance assessments. Managed RAP business objects enforce business rules and calculate compliance scores; SAP Fiori elements and a custom dashboard provide the user interface.</p>
+              <div class="tag-row"><span>ABAP Cloud</span><span>SAP RAP</span><span>CDS</span><span>OData V4</span><span>SAPUI5</span><span>Fiori elements</span></div>
+              <a class="text-link" href="https://altan-y.github.io/sap-itam-demo/" target="_blank" rel="noopener noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
+              <a class="text-link itam-architecture-link" href="assets/itam/system.svg" target="_blank" rel="noopener noreferrer">Architecture <span aria-hidden="true">↗</span></a>
+              <p class="project-demo-note">AI-assisted learning project. The browser demo uses synthetic data and simulates the service; it does not execute ABAP or connect to a live SAP system. Source code is private.</p>
+            </div>
+          </article>
+
+          <article class="project-card project-card-reverse reveal" data-gallery="0">
             <a class="project-visual" href="https://github.com/Altan-Y/access-governance-dashboard" target="_blank" rel="noreferrer" aria-label="Open AccessHub repository">
               <img src="https://raw.githubusercontent.com/Altan-Y/access-governance-dashboard/main/assets/banner.svg" alt="AccessHub access governance dashboard project banner" loading="lazy">
             </a>
             <div class="project-body">
-              <div class="project-meta"><span>01</span><span>Access Governance</span></div>
+              <div class="project-meta"><span>02</span><span>Access Governance</span></div>
               <h3>AccessHub</h3>
               <p>A permission-aware dashboard for exploring access groups, job roles, ownership and approval responsibilities.</p>
               <div class="tag-row"><span>PHP</span><span>PDO</span><span>SQL</span><span>SQLite</span><span>Docker</span></div>
@@ -209,12 +225,12 @@
             </div>
           </article>
 
-          <article class="project-card project-card-reverse reveal">
+          <article class="project-card reveal" data-gallery="1">
             <a class="project-visual" href="https://github.com/Altan-Y/interactive-employee-onboarding" target="_blank" rel="noreferrer" aria-label="Open Interactive Employee Onboarding repository">
               <img src="https://raw.githubusercontent.com/Altan-Y/interactive-employee-onboarding/main/assets/banner.svg" alt="Interactive Employee Onboarding WordPress project banner" loading="lazy">
             </a>
             <div class="project-body">
-              <div class="project-meta"><span>02</span><span>Employee Experience</span></div>
+              <div class="project-meta"><span>03</span><span>Employee Experience</span></div>
               <h3>Interactive Employee Onboarding</h3>
               <p>A custom WordPress plugin with employee and guest flows that adapt to device and workplace choices.</p>
               <div class="tag-row"><span>WordPress</span><span>PHP</span><span>JavaScript</span><span>MariaDB</span><span>Docker</span></div>
@@ -222,12 +238,12 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card project-card-reverse reveal" data-gallery="2">
             <a class="project-visual project-visual-screenshot" href="https://github.com/Altan-Y/freshservice-asset-context-demo" target="_blank" rel="noreferrer" aria-label="Open Freshservice Asset Context repository">
               <img src="https://raw.githubusercontent.com/Altan-Y/freshservice-asset-context-demo/main/screenshots/ticket-context.webp" alt="Freshservice-style service ticket preview with an asset context widget" loading="lazy">
             </a>
             <div class="project-body">
-              <div class="project-meta"><span>03</span><span>Service Integration</span></div>
+              <div class="project-meta"><span>04</span><span>Service Integration</span></div>
               <h3>Freshservice Asset Context</h3>
               <p>A Freshworks app demo that resolves requester context and displays assigned assets directly beside a service ticket.</p>
               <div class="tag-row"><span>Freshworks FDK</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Docker</span></div>
@@ -242,7 +258,7 @@
       <div class="page-shell contact-inner reveal">
         <p class="section-number">06 / Contact</p>
         <h2 id="contact-title">Interested in practical software that improves everyday work?</h2>
-        <p>I am open to connecting about working-student opportunities, internal tools and product-oriented software development.</p>
+        <p>I am open to connecting about working-student opportunities in SAP and IT consulting, internal tools and product-oriented software development.</p>
         <div class="contact-actions">
           <a class="button button-primary" href="https://github.com/Altan-Y" target="_blank" rel="noreferrer">Contact via GitHub</a>
           <a class="button button-secondary" href="#home">Back to top</a>
