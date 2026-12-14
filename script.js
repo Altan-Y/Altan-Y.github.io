@@ -68,7 +68,7 @@
 
     image.src = data.hero;
     image.alt = data.heroAlt;
-    image.style.aspectRatio = isItam ? '3 / 2' : index < 2 ? '4 / 3' : '16 / 9';
+    image.style.aspectRatio = isItam ? 'auto 3 / 2' : index < 2 ? '4 / 3' : '16 / 9';
     image.style.objectFit = isItam || index < 2 ? 'contain' : 'cover';
     image.style.objectPosition = 'top center';
     image.style.background = '#07182b';

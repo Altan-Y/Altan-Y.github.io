@@ -1207,7 +1207,8 @@ button {
 
 /* SAP ITAM portfolio project */
 .project-visual-demo::after { content: "Open live demo ↗"; }
-.project-visual-demo img { aspect-ratio: 3 / 2; object-fit: contain; }
+.project-visual-demo { align-self: center; min-width: 0; }
+.project-visual-demo img { display: block; width: 100%; height: auto; aspect-ratio: auto 3 / 2; object-fit: contain; }
 .itam-architecture-link { margin-inline-start: 18px; }
 .project-body > .project-demo-note { font-size: 13px; line-height: 1.55; margin-bottom: 0; }
 @media (max-width: 420px) {
