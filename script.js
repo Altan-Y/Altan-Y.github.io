@@ -1,158 +1,95 @@
 (() => {
   'use strict';
-
-  const header = document.querySelector('[data-header]');
-  const menu = document.querySelector('[data-menu]');
-  const menuToggle = document.querySelector('[data-menu-toggle]');
-  const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
-  const sections = [...document.querySelectorAll('main section[id]')];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const itamGallery = {
-    hero: 'assets/itam/overview.jpg',
-    heroAlt: 'SAP ITAM Workspace fleet dashboard with synthetic data',
-    screenshots: [
-      ['assets/itam/overview.jpg', 'ITAM fleet overview'],
-      ['assets/itam/assets.jpg', 'ITAM asset inventory'],
-      ['assets/itam/compliance.jpg', 'ITAM compliance control coverage'],
-    ],
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const nav = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+  const sectionIds = new Set(sections.map(section => section.id));
+  const resolveRoute = () => {
+    const id = location.hash.slice(1);
+    if (!id) return 'home';
+    if (sectionIds.has(id)) return id;
+    const target = document.getElementById(id);
+    return target?.closest('main > section[id]')?.id || null;
   };
-
-  const projectGalleries = [
-    {
-      hero: 'https://raw.githubusercontent.com/Altan-Y/access-governance-dashboard/main/screenshots/accesshub-gallery.webp',
-      heroAlt: 'AccessHub product gallery with login, dashboard and permission-aware job-role management',
-      screenshots: [
-        ['https://raw.githubusercontent.com/Altan-Y/access-governance-dashboard/main/screenshots/accesshub-login.webp', 'AccessHub demo login'],
-        ['https://raw.githubusercontent.com/Altan-Y/access-governance-dashboard/main/screenshots/accesshub-dashboard.webp', 'AccessHub dashboard'],
-        ['https://raw.githubusercontent.com/Altan-Y/access-governance-dashboard/main/screenshots/accesshub-job-roles.webp', 'AccessHub job-role management'],
-      ],
-    },
-    {
-      hero: 'assets/onboarding/device-selection.webp',
-      heroAlt: 'Interactive Employee Onboarding device selection for macOS and Windows',
-      screenshots: [
-        ['assets/onboarding/access.webp', 'Onboarding protected access'],
-        ['assets/onboarding/device-selection.webp', 'Onboarding device selection'],
-        ['assets/onboarding/tutorial.webp', 'Guided onboarding tutorial and theme control'],
-        ['assets/onboarding/office-selection.webp', 'Onboarding office selection'],
-      ],
-    },
-    {
-      hero: 'https://raw.githubusercontent.com/Altan-Y/freshservice-asset-context-demo/main/screenshots/ticket-context.webp',
-      heroAlt: 'Freshservice-style service ticket preview with an asset context widget',
-      screenshots: [
-        ['https://raw.githubusercontent.com/Altan-Y/freshservice-asset-context-demo/main/screenshots/ticket-context.webp', 'Service ticket with asset context'],
-        ['https://raw.githubusercontent.com/Altan-Y/freshservice-asset-context-demo/main/screenshots/asset-card-original-style.webp', 'Compact original-style asset card'],
-      ],
-    },
-  ];
-
-  const galleryStyle = document.createElement('style');
-  galleryStyle.textContent = `
-    .project-gallery-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:9px;margin:0 0 27px}
-    .project-gallery-strip a{display:block;overflow:hidden;background:#07182b;border:1px solid rgba(194,213,232,.16);border-radius:5px;transition:transform 160ms ease,border-color 160ms ease}
-    .project-gallery-strip a:hover{transform:translateY(-3px);border-color:rgba(213,177,108,.72)}
-    .project-gallery-strip img{display:block;width:100%;height:82px;object-fit:cover;object-position:top center}
-    @media(max-width:560px){.project-gallery-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.project-gallery-strip img{height:96px}}
-  `;
-  document.head.appendChild(galleryStyle);
-
-  [...document.querySelectorAll('.project-card')].forEach((card) => {
-    const visual = card.querySelector('.project-visual');
-    const image = visual?.querySelector('img');
-    const isItam = card.dataset.gallery === "itam";
-    const index = Number(card.dataset.gallery);
-    const data = isItam ? itamGallery : projectGalleries[index];
-    if (!visual || !image || !data) return;
-
-    image.src = data.hero;
-    image.alt = data.heroAlt;
-    image.style.aspectRatio = index === 1 ? 'auto' : isItam ? 'auto 3 / 2' : index < 2 ? '4 / 3' : '16 / 9';
-    image.style.objectFit = isItam || index < 2 ? 'contain' : 'cover';
-    image.style.objectPosition = 'top center';
-    image.style.background = '#07182b';
-    visual.style.background = '#07182b';
-
-    const strip = document.createElement('div');
-    strip.className = 'project-gallery-strip';
-    strip.setAttribute('aria-label', 'Project screenshots');
-
-    data.screenshots.forEach(([src, alt]) => {
-      const link = document.createElement('a');
-      link.href = src;
-      link.target = '_blank';
-      link.rel = 'noreferrer';
-      link.setAttribute('aria-label', `Open ${alt}`);
-
-      const thumbnail = document.createElement('img');
-      thumbnail.src = src;
-      thumbnail.alt = alt;
-      thumbnail.loading = 'lazy';
-      link.appendChild(thumbnail);
-      strip.appendChild(link);
+  const renderRoute = (scroll = false) => {
+    const route = resolveRoute();
+    if (!route) return;
+    sections.forEach(section => {
+      section.hidden = section.id !== route && !(route === 'home' && section.id === 'projects');
     });
-
-    const projectLink = card.querySelector('.text-link');
-    projectLink?.before(strip);
-  });
-
-  const setMenu = (open) => {
-    if (!menu || !menuToggle) return;
-    menu.classList.toggle('is-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('menu-open', open);
+    nav.forEach(link => {
+      if (link.getAttribute('href') === '#' + route) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+    if (scroll) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && !sectionIds.has(target.id)) target.scrollIntoView({block:'start'});
+      else window.scrollTo(0,0);
+    }
   };
-
-  menuToggle?.addEventListener('click', () => {
-    setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+  renderRoute(true);
+  window.addEventListener('hashchange', () => renderRoute(true));
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (link.getAttribute('href') === location.hash && sectionIds.has(location.hash.slice(1))) {
+        event.preventDefault();
+        renderRoute(true);
+      }
+    });
   });
-
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenu(false);
-  });
-
-  const updateHeader = () => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 24);
-  };
-
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
-
-  const revealItems = document.querySelectorAll('.reveal');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-  } else {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
-
-    revealItems.forEach((item) => revealObserver.observe(item));
+  const dialog = document.getElementById('image-viewer');
+  const full = document.getElementById('image-full');
+  const caption = document.getElementById('image-caption');
+  const count = document.getElementById('image-count');
+  const prev = dialog.querySelector('.lightbox-prev');
+  const next = dialog.querySelector('.lightbox-next');
+  const close = dialog.querySelector('.lightbox-close');
+  let group = [], position = 0, opener = null;
+  function showImage() {
+    const link = group[position];
+    const label = link.dataset.caption || link.querySelector('img')?.alt || 'Project image';
+    full.src = link.href;
+    full.alt = label;
+    caption.textContent = label;
+    count.textContent = (position + 1) + ' / ' + group.length;
+    prev.hidden = next.hidden = group.length < 2;
   }
-
-  if ('IntersectionObserver' in window) {
-    const sectionObserver = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-      if (!visible) return;
-      navLinks.forEach((link) => {
-        link.classList.toggle('is-active', link.getAttribute('href') === `#${visible.target.id}`);
-      });
-    }, { threshold: [0.2, 0.45, 0.7], rootMargin: '-18% 0px -55%' });
-
-    sections.forEach((section) => sectionObserver.observe(section));
+  function move(delta) {
+    if (group.length > 1) {
+      position = (position + delta + group.length) % group.length;
+      showImage();
+    }
   }
-
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-lightbox]');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+    event.preventDefault();
+    opener = link;
+    const card = link.closest('.project-card');
+    const all = [...(card || document).querySelectorAll('a[data-lightbox]')];
+    group = all.filter((item,index) => all.findIndex(other => other.href === item.href) === index);
+    position = Math.max(0,group.findIndex(item => item.href === link.href));
+    showImage();
+    dialog.showModal();
+  });
+  close.addEventListener('click', () => dialog.close());
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    }
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  dialog.addEventListener('close', () => {
+    full.removeAttribute('src');
+    opener?.focus({preventScroll:true});
+  });
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
