@@ -29,13 +29,13 @@
       ],
     },
     {
-      hero: 'https://raw.githubusercontent.com/Altan-Y/interactive-employee-onboarding/main/screenshots/onboarding-gallery.webp',
-      heroAlt: 'Interactive Employee Onboarding gallery with access, flow selection, tutorial and setup instructions',
+      hero: 'assets/onboarding/device-selection.webp',
+      heroAlt: 'Interactive Employee Onboarding device selection for macOS and Windows',
       screenshots: [
-        ['https://raw.githubusercontent.com/Altan-Y/interactive-employee-onboarding/main/screenshots/onboarding-access.webp', 'Onboarding protected access'],
-        ['https://raw.githubusercontent.com/Altan-Y/interactive-employee-onboarding/main/screenshots/onboarding-device-selection.webp', 'Onboarding device selection'],
-        ['https://raw.githubusercontent.com/Altan-Y/interactive-employee-onboarding/main/screenshots/onboarding-tutorial.webp', 'Onboarding tutorial'],
-        ['https://raw.githubusercontent.com/Altan-Y/interactive-employee-onboarding/main/screenshots/onboarding-password-step.webp', 'Onboarding setup instruction'],
+        ['assets/onboarding/access.webp', 'Onboarding protected access'],
+        ['assets/onboarding/device-selection.webp', 'Onboarding device selection'],
+        ['assets/onboarding/tutorial.webp', 'Guided onboarding tutorial and theme control'],
+        ['assets/onboarding/office-selection.webp', 'Onboarding office selection'],
       ],
     },
     {
@@ -68,7 +68,7 @@
 
     image.src = data.hero;
     image.alt = data.heroAlt;
-    image.style.aspectRatio = isItam ? 'auto 3 / 2' : index < 2 ? '4 / 3' : '16 / 9';
+    image.style.aspectRatio = index === 1 ? 'auto' : isItam ? 'auto 3 / 2' : index < 2 ? '4 / 3' : '16 / 9';
     image.style.objectFit = isItam || index < 2 ? 'contain' : 'cover';
     image.style.objectPosition = 'top center';
     image.style.background = '#07182b';
